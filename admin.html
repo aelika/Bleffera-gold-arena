@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLD ARENA ADMIN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5cf62;font-family:Arial,sans-serif;padding:18px}
+h1{text-align:center;color:#ffd700}
+.panel{max-width:600px;margin:auto;background:#171717;padding:20px;border:1px solid #a77b19;border-radius:16px}
+label{display:block;margin-top:16px}
+select,input,button{width:100%;padding:13px;margin-top:8px;border-radius:9px;font-size:16px}
+select,input{background:#292929;color:white;border:1px solid #9c781e}
+button{background:#d6a927;color:#111;font-weight:bold;border:0;margin-top:15px}
+.small{color:#aaa;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>👑 GOLD ARENA</h1>
+<h3>ADMIN CONTROL PANEL</h3>
+
+<label>აირჩიე თამაში</label>
+<select id="game">
+<option>Mystery Boxes</option>
+<option>Gold Bomb</option>
+<option>Crack the Code</option>
+<option>Gold Cards</option>
+<option>Lucky Number</option>
+<option>Find the Gold</option>
+<option>Gold Race</option>
+<option>Three Doors</option>
+</select>
+
+<label>Gold პრიზები</label>
+<div id="prizes"></div>
+
+<button onclick="save()">შენახვა</button>
+<p id="status" class="small">მართვის პანელი მზადაა</p>
+</div>
+
+<script>
+const prizes=document.getElementById("prizes");
+for(let i=1;i<=5;i++){
+ const input=document.createElement("input");
+ input.type="number";
+ input.min="0";
+ input.placeholder="პრიზი "+i+" (Gold)";
+ input.value=[20,50,100,200,500][i-1];
+ input.id="p"+i;
+ prizes.appendChild(input);
+}
+function save(){
+ const data={
+ game:document.getElementById("game").value,
+ prizes:[1,2,3,4,5].map(i=>document.getElementById("p"+i).value)
+ };
+ localStorage.setItem("goldArenaAdmin",JSON.stringify(data));
+ document.getElementById("status").textContent="შენახულია ამ მოწყობილობაზე!";
+}
+</script>
+</body>
+</html>
