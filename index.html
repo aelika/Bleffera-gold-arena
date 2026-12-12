@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ka">
 <head>
@@ -7,114 +6,158 @@
 <title>BleFFeRa-Games GOLD ARENA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:20px}
-h1{color:#ffd700;font-size:clamp(23px,5vw,38px)}
-.sub{color:#aaa}
-.panel{max-width:850px;margin:20px auto;background:#171717;border:1px solid #554300;border-radius:18px;padding:20px}
-.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:25px auto}
-.box{background:linear-gradient(145deg,#332600,#111);border:2px solid #d6a900;border-radius:13px;padding:18px 4px;cursor:pointer;min-width:0}
-.box .emoji{font-size:clamp(28px,7vw,52px)}
-.box strong{display:block;color:#ffd700;font-size:22px;margin-top:8px}
-.box.open{background:#403000;border-color:#fff0a0}
-.box:disabled{cursor:default}
-input{width:75px;background:#222;color:#ffd700;border:1px solid #8a6b00;padding:9px;border-radius:8px;text-align:center;font-size:17px}
-.prizes{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:18px 0}
-button{background:#d6a900;color:#111;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;font-size:15px;margin:5px;cursor:pointer}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
+h1{color:#ffd700;font-size:clamp(23px,5vw,38px);margin:12px 0}
+h2,h3{color:#ffd700}.sub,small{color:#aaa}
+.panel{max-width:950px;margin:18px auto;background:#171717;border:1px solid #554300;border-radius:18px;padding:18px}
+select,input{background:#222;color:#ffd700;border:1px solid #8a6b00;padding:10px;border-radius:8px;font-size:16px;max-width:100%}
+input{width:90px;text-align:center}
+button{background:#d6a900;color:#111;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;font-size:15px;margin:5px;cursor:pointer}
 button.secondary{background:#333;color:white;border:1px solid #777}
-#result{font-size:25px;color:#ffd700;min-height:45px;margin:20px}
-small{color:#aaa}
-@media(max-width:500px){body{padding:8px}.panel{padding:12px}.boxes{gap:5px}.box{padding:12px 2px}.box strong{font-size:17px}}
+button:disabled{opacity:.45;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;max-width:700px;margin:22px auto}
+.tile{min-height:110px;background:linear-gradient(145deg,#332600,#111);border:2px solid #d6a900;border-radius:13px;padding:12px 4px;color:#ffd700}
+.tile .emoji{font-size:clamp(28px,7vw,48px);display:block;margin-bottom:8px}
+.tile strong{font-size:18px}
+.prizes{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:15px 0}
+.prizes label{display:inline-block}
+#result{font-size:clamp(20px,4vw,28px);color:#ffd700;min-height:48px;margin:20px 0}
+hr{border-color:#443600;margin:22px 0}
+#gameArea{min-height:190px}
+.racers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.racer{min-width:110px}
+.topline{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+body.screen .admin{display:none}
+body.screen{padding:10px}
+body.screen .panel{max-width:1200px}
+body.screen h1{font-size:clamp(30px,5vw,58px)}
+body.screen #gameArea{min-height:55vh;display:flex;flex-direction:column;justify-content:center}
+body.screen .tile{min-height:140px}
+@media(max-width:500px){body{padding:7px}.panel{padding:12px}.grid{gap:6px}.tile{min-height:85px;padding:8px 2px}}
 </style>
 </head>
 <body>
 <h1>🏆 BleFFeRa-Games</h1>
-<div class="sub">GOLD ARENA • MYSTERY BOXES</div>
+<div class="sub">GOLD ARENA • 8 LIVE GAMES</div>
 
 <div class="panel">
-<h2>🎁 აირჩიე შენი ყუთი!</h2>
-<p class="sub">აირჩიე ნომერი კომენტარებში და სტრიმერი გახსნის ყუთს.</p>
+  <div class="admin">
+    <h3>⚙️ სტრიმერის მართვის პანელი</h3>
+    <div class="topline">
+      <label for="gameSelect">თამაში:</label>
+      <select id="gameSelect">
+        <option value="boxes">🎁 Mystery Boxes</option>
+        <option value="bomb">💣 Gold Bomb</option>
+        <option value="code">🔐 Crack the Code</option>
+        <option value="cards">🃏 Gold Cards</option>
+        <option value="number">🔢 Lucky Number</option>
+        <option value="find">🪙 Find the Gold</option>
+        <option value="race">🏁 Gold Race</option>
+        <option value="doors">🚪 Three Doors</option>
+      </select>
+    </div>
+    <p class="sub">შეიყვანე პრიზები Gold-ში. ცვლილება შეინახება ამ ბრაუზერში.</p>
+    <div class="prizes" id="prizes"></div>
+    <div id="extraSettings"></div>
+    <button onclick="newRound()">🔀 ახალი რაუნდი</button>
+    <button class="secondary" onclick="hideResult()">შედეგის დამალვა</button>
+    <button class="secondary" onclick="toggleScreen()">📺 LIVE ეკრანის ბმული</button>
+    <p><small>LIVE ეკრანისთვის გამოიყენე იგივე გვერდის მისამართი ბოლოში <b>?view=screen</b>-ით.</small></p>
+    <hr>
+  </div>
 
-<div class="boxes" id="boxes"></div>
-
-<div id="result">რომელი ყუთი გავხსნათ?</div>
-
-<hr style="border-color:#443600">
-
-<h3 style="color:#ffd700">⚙️ სტრიმერის მართვის პანელი</h3>
-<p>შეიყვანე ხუთი პრიზი Gold-ში:</p>
-<div class="prizes" id="prizes"></div>
-
-<button onclick="newRound()">🔀 ახალი რაუნდი / არევა</button>
-<button class="secondary" onclick="hideResult()">შედეგის დამალვა</button>
-<small><br>ყუთის გასახსნელად დააჭირე შესაბამის ნომერს.</small>
+  <h2 id="gameTitle">🎁 აირჩიე შენი ყუთი!</h2>
+  <p class="sub" id="gameHelp">აირჩიე ნომერი კომენტარებში და სტრიმერი გახსნის ყუთს.</p>
+  <div id="gameArea"></div>
+  <div id="result">რომელი ყუთი გავხსნათ?</div>
+  <div class="admin"><small>მაყურებლები არჩევანს წერენ TikTok LIVE-ის კომენტარებში; სტრიმერი შედეგს აქ ხელით აჩვენებს.</small></div>
 </div>
 
 <script>
-let prizes=[20,50,100,200,500];
-let assigned=[];
-let opened=[];
-const boxArea=document.getElementById("boxes");
-const result=document.getElementById("result");
-const prizeArea=document.getElementById("prizes");
+const defaults=[20,50,100,200,500];
+let prizes=[...defaults], assigned=[], opened=[], secretCode="314", lucky=0, goldSpot=0, winningRacer=0;
+let selectedRace=[];
+const names={boxes:"🎁 Mystery Boxes",bomb:"💣 Gold Bomb",code:"🔐 Crack the Code",cards:"🃏 Gold Cards",number:"🔢 Lucky Number",find:"🪙 Find the Gold",race:"🏁 Gold Race",doors:"🚪 Three Doors"};
+const helps={
+ boxes:"აირჩიე ნომერი კომენტარებში და სტრიმერი გახსნის ყუთს.",
+ bomb:"მაყურებელი ირჩევს ბომბს — სტრიმერი აჩვენებს, რა პრიზი იმალება.",
+ code:"მაყურებლები წერენ 3-ნიშნა კოდს. სტრიმერი ამოწმებს კომენტარში ნაპოვნ ვარიანტს.",
+ cards:"აირჩიე ბარათი კომენტარებში — სტრიმერი გახსნის.",
+ number:"აირჩიე რიცხვი 1-დან 100-მდე. ყველაზე ახლო არჩევანი იგებს.",
+ find:"იპოვე ოქროს მონეტა 5×5 დაფაზე და დაწერე უჯრის ნომერი.",
+ race:"აირჩიე მრბოლელი კომენტარებში. სტრიმერი გამოავლენს გამარჯვებულ მრბოლელს.",
+ doors:"აირჩიე კარი კომენტარებში — სტრიმერი გააღებს მას."
+};
+const $=id=>document.getElementById(id);
+let game=new URLSearchParams(location.search).get("view")==="screen"?"boxes":"boxes";
+if(new URLSearchParams(location.search).get("view")==="screen")document.body.classList.add("screen");
 
-function shuffle(a){
- let b=[...a];
- for(let i=b.length-1;i>0;i--){
-  let j=Math.floor(Math.random()*(i+1));
-  [b[i],b[j]]=[b[j],b[i]];
- }
- return b;
-}
-
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function drawInputs(){
- prizeArea.innerHTML="";
+ $("prizes").innerHTML="";
  prizes.forEach((p,i)=>{
-  let label=document.createElement("label");
-  label.innerHTML=`<small>ყუთი ${i+1}</small><br>`;
-  let input=document.createElement("input");
-  input.type="number";input.min="0";input.value=p;
-  input.onchange=()=>{prizes[i]=Math.max(0,Number(input.value)||0)};
-  label.appendChild(input);
-  prizeArea.appendChild(label);
+  const label=document.createElement("label");label.innerHTML=`<small>პრიზი ${i+1}</small><br>`;
+  const input=document.createElement("input");input.type="number";input.min="0";input.value=p;
+  input.onchange=()=>{prizes[i]=Math.max(0,Number(input.value)||0);save()};
+  label.appendChild(input);$("prizes").appendChild(label);
  });
 }
-
-function drawBoxes(){
- boxArea.innerHTML="";
- for(let i=0;i<5;i++){
-  let b=document.createElement("button");
-  b.className="box"+(opened[i]?" open":"");
-  b.disabled=opened[i];
-  b.innerHTML=opened[i]
-   ?`<div class="emoji">💰</div><strong>${assigned[i]} G</strong>`
-   :`<div class="emoji">🎁</div><strong>${i+1}</strong>`;
-  b.onclick=()=>openBox(i);
-  boxArea.appendChild(b);
+function save(){try{localStorage.setItem("blefferaArena",JSON.stringify(prizes))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem("blefferaArena"));if(Array.isArray(x)&&x.length===5)prizes=x.map(v=>Math.max(0,Number(v)||0))}catch(e){}}
+function setResult(t){$("result").textContent=t}
+function render(){
+ $("gameTitle").textContent=names[game];$("gameHelp").textContent=helps[game];
+ $("gameSelect").value=game;
+ const area=$("gameArea");area.innerHTML="";
+ if(game==="boxes"||game==="cards"||game==="bomb"){
+  const count=game==="bomb"?5:5;
+  for(let i=0;i<count;i++){
+   const b=document.createElement("button");b.className="tile";
+   const isOpen=opened[i];
+   b.disabled=isOpen;
+   b.innerHTML=`<span class="emoji">${isOpen?(game==="cards"?"💰":"💥"):(game==="cards"?"🃏":game==="bomb"?"💣":"🎁")}</span><strong>${isOpen?assigned[i]+" G":(game==="bomb"?"ბომბი "+(i+1):game==="cards"?"ბარათი "+(i+1):"ყუთი "+(i+1))}</strong>`;
+   b.onclick=()=>reveal(i);area.appendChild(b);
+  }
+ }else if(game==="doors"){
+  for(let i=0;i<3;i++){const b=document.createElement("button");b.className="tile";b.disabled=opened[i];b.innerHTML=`<span class="emoji">${opened[i]?"💰":"🚪"}</span><strong>კარი ${i+1}${opened[i]?" — "+assigned[i]+" G":""}</strong>`;b.onclick=()=>reveal(i);area.appendChild(b)}
+ }else if(game==="code"){
+  area.innerHTML=`<p>შეიყვანე მაყურებლის მიერ ნავარაუდევი კოდი:</p><input id="guess" type="number" min="0" max="999" placeholder="000"><button onclick="checkCode()">შემოწმება</button>`;
+ }else if(game==="number"){
+  area.innerHTML=`<div class="tile"><span class="emoji">🎯</span><strong>1 — 100</strong></div><p>სტრიმერის ფარული რიცხვი: <b>${opened[0]?lucky:"დამალულია"}</b></p>`;
+  if(!opened[0]){const b=document.createElement("button");b.textContent="🎲 რიცხვის გამოვლენა";b.onclick=()=>{opened[0]=true;setResult("იღბლიანი რიცხვია: "+lucky);render()};area.appendChild(b)}
+ }else if(game==="find"){
+  for(let i=0;i<25;i++){const b=document.createElement("button");b.className="tile";b.disabled=opened[i];b.innerHTML=`<span class="emoji">${opened[i]?(i===goldSpot?"🪙":"⬛"):"❔"}</span><strong>${i+1}</strong>`;b.onclick=()=>{opened[i]=true;if(i===goldSpot)setResult("🎉 იპოვე ოქრო! "+prizes[0]+" Gold!");else setResult("აქ ოქრო არ არის. სცადე სხვა უჯრა!");render()};area.appendChild(b)}
+ }else if(game==="race"){
+  const racers=["🐎 ცხენი 1","🐎 ცხენი 2","🐎 ცხენი 3","🐎 ცხენი 4"];
+  const wrap=document.createElement("div");wrap.className="racers";
+  racers.forEach((r,i)=>{const b=document.createElement("button");b.className="tile racer";b.innerHTML=`<span class="emoji">🏇</span><strong>${r}</strong>`;b.onclick=()=>{selectedRace.push(i);setResult("არჩეულია: "+r+" • არჩევანი დაფიქსირდა")};wrap.appendChild(b)});area.appendChild(wrap);
+  const win=document.createElement("button");win.textContent="🏆 გამარჯვებული მრბოლელის არჩევა";win.onclick=()=>{winningRacer=Math.floor(Math.random()*4);setResult("გამარჯვებული მრბოლელია: "+racers[winningRacer]+". გამარჯვებულია ის მაყურებელი, ვინც ეს მრბოლელი აირჩია!")};area.appendChild(win);
  }
 }
-
-function openBox(i){
- if(opened[i])return;
- opened[i]=true;
- result.innerHTML=`🎉 ყუთი №${i+1} — <b>${assigned[i]} Gold!</b>`;
- drawBoxes();
+function reveal(i){
+ if(opened[i])return;opened[i]=true;
+ const label=game==="boxes"?"ყუთი":game==="cards"?"ბარათი":game==="doors"?"კარი":"ბომბი";
+ setResult(`🎉 ${label} №${i+1} — ${assigned[i]} Gold!`);render();
 }
-
+function checkCode(){
+ const guess=String($("guess").value||"").padStart(3,"0");
+ if(guess===secretCode)setResult("🎉 სწორი კოდია! პრიზი: "+prizes[0]+" Gold!");
+ else setResult("❌ არასწორია — სცადეთ კიდევ!");
+}
 function newRound(){
- prizes=[...document.querySelectorAll("#prizes input")].map(x=>Math.max(0,Number(x.value)||0));
- assigned=shuffle(prizes);
- opened=[false,false,false,false,false];
- result.textContent="აირჩიე შემდეგი ყუთი!";
- drawInputs();
- drawBoxes();
+ assigned=shuffle(prizes);opened=Array(25).fill(false);
+ lucky=Math.floor(Math.random()*100)+1;goldSpot=Math.floor(Math.random()*25);
+ secretCode=String(Math.floor(Math.random()*1000)).padStart(3,"0");
+ selectedRace=[];winningRacer=Math.floor(Math.random()*4);
+ setResult("ახალი რაუნდი მზადაა!");render();
 }
-
-function hideResult(){
- result.textContent="რომელი ყუთი გავხსნათ?";
+function hideResult(){setResult("შედეგი დამალულია.");}
+function toggleScreen(){
+ const url=new URL(location.href);url.searchParams.set("view","screen");
+ prompt("დააკოპირე LIVE ეკრანის ბმული:",url.href);
 }
-
-drawInputs();
-newRound();
+$("gameSelect").addEventListener("change",e=>{game=e.target.value;newRound()});
+load();drawInputs();newRound();
 </script>
 </body>
 </html>
