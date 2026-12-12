@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;text-
 h1{color:var(--gold);font-size:clamp(23px,5vw,38px);margin:12px 0 4px}
 .sub{color:#aaa}.panel{max-width:980px;margin:16px auto;background:var(--panel);border:1px solid #554300;border-radius:18px;padding:18px}
 select,input{background:#222;color:var(--gold);border:1px solid #8a6b00;padding:10px;border-radius:8px;font-size:16px;max-width:100%}
-input{width:100px;text-align:center}
+input{width:130px;text-align:center}
 button{background:linear-gradient(135deg,#f5d34e,#bd8d00);color:#111;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;font-size:15px;margin:5px;cursor:pointer}
 button.secondary{background:#333;color:#fff;border:1px solid #777}
 button:disabled{opacity:.55;cursor:default}
@@ -27,6 +27,9 @@ hr{border:0;border-top:1px solid #443600;margin:22px 0}
 .note{font-size:12px;color:#999;line-height:1.5}
 .secret{border:1px dashed #8a6b00;border-radius:12px;padding:14px;margin:12px auto;max-width:650px}
 .secret h3{margin:3px;color:var(--gold)}
+.guess-box{margin:16px auto 4px;padding:14px;border:1px solid #6d5600;border-radius:12px;max-width:520px;background:#101010}
+.guess-box input{width:150px}
+.guess-status{min-height:30px;font-weight:bold;font-size:19px;color:var(--gold);margin-top:12px}
 .hidden{display:none!important}
 @media(max-width:500px){body{padding:7px}.panel{padding:12px}.grid{grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:6px}.tile{min-height:90px;padding:10px 3px}.tile .emoji{font-size:30px}}
 </style>
@@ -65,7 +68,7 @@ hr{border:0;border-top:1px solid #443600;margin:22px 0}
     <button class="secondary" onclick="resetRound()">↻ განულება</button>
     <button class="secondary" onclick="hideResult()">შედეგის დამალვა</button>
   </div>
-  <p class="note">შენ თვითონ კითხულობ LIVE კომენტარებს და ხელით ხსნი არჩევანს. აპლიკაცია კომენტარებს ავტომატურად არ კითხულობს. პარამეტრები ინახება ამავე ბრაუზერში.</p>
+  <p class="note">შენ თვითონ კითხულობ LIVE კომენტარებს და ხელით შეგყავს მაყურებლის ვარაუდი შესაბამის ველში. აპლიკაცია კომენტარებს ავტომატურად არ კითხულობს. პარამეტრები ინახება ამავე ბრაუზერში.</p>
 </div>
 
 <script>
@@ -105,7 +108,40 @@ function field(label,value,onchange,type="number"){
  let wrap=document.createElement("label");wrap.className="field";wrap.textContent=label;
  let inp=document.createElement("input");inp.type=type;inp.value=value;
  if(type==="number"){inp.min="0";inp.step="1"}
- inp.addEventListener("change",()=>onchange(inp.value));wrap.appendChild(inp);return wrap
+ if(type==="text" || type==="password") inp.inputMode="numeric";
+ inp.addEventListener("change",()=>onchange(inp.value));wrap.appendChild(inp);return wrap;
+}
+function addGuessChecker(box, gameType){
+ let wrap=document.createElement("div");
+ wrap.className="guess-box";
+ let title=document.createElement("h3");
+ title.textContent=gameType==="code" ? "მაყურებლის კოდი კომენტარიდან" : "მაყურებლის რიცხვი კომენტარიდან";
+ let row=document.createElement("div");row.className="controls";
+ let input=document.createElement("input");
+ input.type="text";input.inputMode="numeric";input.autocomplete="off";
+ input.placeholder=gameType==="code"?"მაგ. 123":"მაგ. 37";
+ input.maxLength=gameType==="code"?3:12;
+ input.setAttribute("aria-label",title.textContent);
+ let check=document.createElement("button");check.type="button";check.textContent="შემოწმება";
+ let status=document.createElement("div");status.className="guess-status";status.setAttribute("aria-live","polite");
+ function verify(){
+   const raw=input.value.trim();
+   if(!raw){status.textContent="ჯერ შეიყვანე მაყურებლის ვარაუდი.";status.style.color="#ffd700";return}
+   if(!/^\d+$/.test(raw)){status.textContent="შეიყვანე მხოლოდ ციფრები.";status.style.color="#ff7777";return}
+   const secret=gameType==="code"?String(settings.code.secret):String(settings.number.secret);
+   const valid=gameType==="code"?raw.length===3:Number(raw)>=Number(settings.number.min)&&Number(raw)<=Number(settings.number.max);
+   if(!valid){
+     status.textContent=gameType==="code"?"კოდი უნდა იყოს ზუსტად 3 ციფრი.":"რიცხვი უნდა იყოს "+settings.number.min+"–"+settings.number.max+" შუალედში.";
+     status.style.color="#ff7777";return;
+   }
+   const correct=gameType==="code" ? raw===secret : Number(raw)===Number(secret);
+   status.textContent=correct?"✅ სწორია!":"❌ არასწორია!";
+   status.style.color=correct?"#ffd700":"#ff7777";
+   if(correct) $("result").textContent=gameType==="code"?"🎉 სწორი კოდი! +"+settings.code.prize+" Gold!":"🎉 სწორი რიცხვი! +"+settings.number.prize+" Gold!";
+ }
+ check.addEventListener("click",verify);
+ input.addEventListener("keydown",e=>{if(e.key==="Enter")verify()});
+ row.append(input,check);wrap.append(title,row,status);box.append(wrap);
 }
 function drawControls(){
  let g=game(),s=settings[g];$("prizeControls").innerHTML="";$("secretControls").innerHTML="";
@@ -119,13 +155,15 @@ function drawControls(){
   let row=document.createElement("div");row.className="controls";
   row.append(field("მინიმუმი",s.min,x=>{s.min=Number(x);if(s.min>s.max)s.max=s.min;saveSettings()}));
   row.append(field("მაქსიმუმი",s.max,x=>{s.max=Number(x);if(s.max<s.min)s.min=s.max;saveSettings()}));
-  row.append(field("საიდუმლო რიცხვი",s.secret,x=>{s.secret=String(x);saveSettings()}));
+  row.append(field("საიდუმლო რიცხვი",s.secret,x=>{s.secret=String(x).replace(/\D/g,'');saveSettings()},"text"));
   box.append(row);box.insertAdjacentHTML("beforeend","<p class='note'>საიდუმლო რიცხვი მაყურებლის ეკრანზე არ ჩანს.</p>");
+  addGuessChecker(box,"number");
  } else if(g==="code"){
   box.innerHTML="<h3>Crack the Code — საიდუმლო კოდი</h3>";
   let row=document.createElement("div");row.className="controls";
-  row.append(field("3-ნიშნა კოდი",s.secret,x=>{s.secret=String(x).replace(/\\D/g,'').slice(0,3);saveSettings()},"password"));
-  box.append(row);box.insertAdjacentHTML("beforeend","<p class='note'>კოდი დამალულია. შეიყვანე ზუსტად 3 ციფრი.</p>");
+  row.append(field("3-ნიშნა კოდი",s.secret,x=>{s.secret=String(x).replace(/\D/g,'').slice(0,3);saveSettings()},"password"));
+  box.append(row);box.insertAdjacentHTML("beforeend","<p class='note'>საიდუმლო კოდი დამალულია. შეიყვანე ზუსტად 3 ციფრი.</p>");
+  addGuessChecker(box,"code");
  } else if(g==="find"){
   box.innerHTML="<h3>Find the Gold — დამალული მონეტა</h3>";
   let row=document.createElement("div");row.className="controls";
@@ -152,6 +190,10 @@ function startRound(){
  if(g==="find")state.winner=Number(s.secret);
  $("result").textContent="რაუნდი დაიწყო! აირჩიე კომენტარებში.";
  drawGame();
+ if(g==="code"||g==="number"){
+   const old=$("secretControls").querySelector(".guess-box");
+   if(old){old.querySelector("input").value="";old.querySelector(".guess-status").textContent=""}
+ }
 }
 function resetRound(){startRound()}
 function reveal(i){
@@ -178,6 +220,19 @@ function drawGame(){
  for(let i=0;i<count;i++){
   let b=document.createElement("button");b.className="tile"+(state.opened[i]?" revealed":"");
   let emoji=g==="boxes"?"🎁":g==="bomb"?"💣":g==="cards"?"🃏":g==="find"?"⬛":g==="race"?"🏎️":"🚪";
+  let label=g==="race"?"მრბოლელი "+(i+1):g==="find"?"უჯრა "+(i+1):g==="doors"?"კარი "+(i+1):"№"+(i+1);
+  let prize=state.assigned[i];
+  b.innerHTML=state.opened[i]?"<div class='emoji'>"+(g==="find"&&i+1===state.winner?"🪙":"✨")+"</div><strong>"+(g==="find"?(i+1===state.winner?"GOLD":"ცარიელი"):g==="race"?(i+1===state.winner?"WINNER":""):prize+" G")+"</strong>":"<div class='emoji'>"+emoji+"</div><strong>"+label+"</strong>";
+  b.onclick=()=>reveal(i);b.disabled=state.opened[i];area.appendChild(b);
+ }
+}
+function hideResult(){$("result").textContent="შედეგი დამალულია."}
+$("gameSelect").addEventListener("change",()=>{changeGame()});
+drawControls();startRound();
+</script>
+</body>
+</html>
+
   let label=g==="race"?"მრბოლელი "+(i+1):g==="find"?"უჯრა "+(i+1):g==="doors"?"კარი "+(i+1):"№"+(i+1);
   let prize=state.assigned[i];
   b.innerHTML=state.opened[i]?"<div class='emoji'>"+(g==="find"&&i+1===state.winner?"🪙":"✨")+"</div><strong>"+(g==="find"?(i+1===state.winner?"GOLD":"ცარიელი"):g==="race"?(i+1===state.winner?"WINNER":""):prize+" G")+"</strong>":"<div class='emoji'>"+emoji+"</div><strong>"+label+"</strong>";
