@@ -243,5 +243,40 @@ function hideResult(){$("result").textContent="შედეგი დამა�
 $("gameSelect").addEventListener("change",()=>{changeGame()});
 drawControls();startRound();
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    set,
+    get,
+    onValue,
+    update
+  } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBkggBAfBkTrbhMNIOtEZyGEaaAwqbbMpo",
+    authDomain: "bleffera-gold-arena.firebaseapp.com",
+    databaseURL: "https://bleffera-gold-arena-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "bleffera-gold-arena",
+    storageBucket: "bleffera-gold-arena.firebasestorage.app",
+    messagingSenderId: "1051205720982",
+    appId: "1:1051205720982:web:074cbc0de28e68b6dddbb7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  window.goldArenaDB = {
+    database,
+    ref,
+    set,
+    get,
+    onValue,
+    update
+  };
+
+  console.log("GOLD ARENA FIREBASE CONNECTED!");
+</script>
 </body>
 </html>
