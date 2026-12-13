@@ -7,69 +7,57 @@
 <title>BleFFeRa-Games GOLD ARENA</title>
 <style>
 *{box-sizing:border-box}
-:root{--gold:#ffd700;--gold2:#b88900;--bg:#090909;--panel:#171717}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;text-align:center;padding:14px}
-h1{color:var(--gold);font-size:clamp(23px,5vw,38px);margin:12px 0 4px}
+:root{--gold:#ffd700;--bg:#090909;--panel:#171717}
+body{margin:0;padding:12px;background:var(--bg);color:white;font-family:Arial,sans-serif;text-align:center}
+h1{color:var(--gold);font-size:clamp(25px,5vw,38px)}
+h2{color:var(--gold)}
+.panel{max-width:950px;margin:16px auto;padding:16px;background:var(--panel);border:1px solid #665000;border-radius:16px}
 .sub{color:#aaa}
-.panel{max-width:980px;margin:16px auto;background:var(--panel);border:1px solid #554300;border-radius:18px;padding:18px}
-select,input{background:#222;color:var(--gold);border:1px solid #8a6b00;padding:10px;border-radius:8px;font-size:16px;max-width:100%}
-input{width:150px;text-align:center}
-button{background:linear-gradient(135deg,#f5d34e,#bd8d00);color:#111;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;font-size:15px;margin:5px;cursor:pointer}
-button.secondary{background:#333;color:#fff;border:1px solid #777}
-button:disabled{opacity:.55;cursor:default}
-.controls{display:flex;justify-content:center;align-items:end;gap:12px;flex-wrap:wrap;margin:15px 0}
+.controls{display:flex;justify-content:center;align-items:end;gap:10px;flex-wrap:wrap;margin:15px 0}
 .field{display:flex;flex-direction:column;gap:6px;align-items:center;color:#ddd;font-size:13px}
-.prizes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:20px auto}
-.tile{min-height:110px;background:linear-gradient(145deg,#332600,#111);border:2px solid #d6a900;border-radius:13px;padding:15px 6px;color:white}
-.tile .emoji{font-size:38px}
-.tile strong{display:block;color:var(--gold);font-size:20px;margin-top:8px}
-.tile.revealed{background:#403000;border-color:#fff0a0}
-#result{font-size:clamp(20px,4vw,28px);color:var(--gold);min-height:48px;margin:18px 0}
-hr{border:0;border-top:1px solid #443600;margin:22px 0}
-.note{font-size:12px;color:#999;line-height:1.5}
-.secret{border:1px dashed #8a6b00;border-radius:12px;padding:14px;margin:12px auto;max-width:650px}
-.secret h3{margin:3px;color:var(--gold)}
-.guess-box{margin:16px auto 4px;padding:14px;border:1px solid #6d5600;border-radius:12px;max-width:520px;background:#101010}
-.guess-box input{width:150px}
-.guess-status{min-height:30px;font-weight:bold;font-size:19px;color:var(--gold);margin-top:12px}
+input,select{background:#222;color:var(--gold);border:1px solid #987500;border-radius:8px;padding:11px;font-size:16px;max-width:100%;width:180px}
+button{background:linear-gradient(135deg,#ffe36b,#bd8d00);color:#111;border:0;border-radius:9px;padding:12px 16px;margin:5px;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:#333;color:white;border:1px solid #777}
+button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:20px auto}
+.tile{min-height:105px;background:linear-gradient(145deg,#382b00,#111);border:2px solid #d6a900;border-radius:13px;color:white}
+.tile .emoji{font-size:34px}
+.tile strong{display:block;color:var(--gold);font-size:18px;margin-top:8px}
+.tile.revealed{background:#403000}
+#result{color:var(--gold);font-size:23px;min-height:45px;margin:20px 0}
+.secret{border:1px dashed #987500;padding:12px;border-radius:12px;margin:12px auto;max-width:650px}
+.note{font-size:12px;color:#aaa;line-height:1.5}
+hr{border:0;border-top:1px solid #554300;margin:22px 0}
 .hidden{display:none!important}
-#loginPanel{max-width:500px}
-#loginStatus{min-height:24px;color:var(--gold);font-size:14px}
-#connection{font-size:12px;color:#aaa;margin:10px}
-@media(max-width:500px){
- body{padding:7px}.panel{padding:12px}
- .grid{grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:6px}
- .tile{min-height:90px;padding:10px 3px}
- .tile .emoji{font-size:30px}
-}
+#loginStatus{min-height:28px;color:var(--gold);padding:8px}
+#connection{font-size:13px;color:#aaa}
+@media(max-width:500px){body{padding:6px}.panel{padding:10px}.grid{grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px}.tile{min-height:90px}}
 </style>
 </head>
 <body>
 
 <h1>🏆 BleFFeRa-Games</h1>
-<div class="sub">GOLD ARENA • STREAMER CONTROL</div>
-<div id="connection">Firebase-თან დაკავშირება...</div>
+<div class="sub">GOLD ARENA</div>
+<div id="connection">საიტის ჩატვირთვა...</div>
 
 <div class="panel" id="loginPanel">
-  <h2 style="color:var(--gold)">🔐 ადმინისტრატორის შესვლა</h2>
-  <p class="sub">მხოლოდ ადმინისტრატორს შეუძლია თამაშის მართვა.</p>
+  <h2>🔐 ადმინისტრატორის შესვლა</h2>
   <div class="controls">
     <label class="field">ელფოსტა
-      <input id="emailInput" type="email" placeholder="ელფოსტა" autocomplete="username">
+      <input id="email" type="email" placeholder="ელფოსტა">
     </label>
     <label class="field">პაროლი
-      <input id="passwordInput" type="password" placeholder="პაროლი" autocomplete="current-password">
+      <input id="password" type="password" placeholder="პაროლი">
     </label>
   </div>
-  <button id="loginButton">შესვლა</button>
-  <div id="loginStatus"></div>
+  <button type="button" id="loginButton">შესვლა</button>
+  <div id="loginStatus">შეიყვანე ადმინისტრატორის მონაცემები.</div>
 </div>
 
 <div class="panel">
-  <div id="viewerStatus" class="sub">თამაშის მიმდინარე მდგომარეობა</div>
+  <div id="viewerStatus" class="sub">მაყურებლის რეჟიმი</div>
   <div class="controls">
-    <label class="field">თამაში
+    <label class="field">აირჩიე თამაში
       <select id="gameSelect" disabled>
         <option value="boxes">🎁 Mystery Boxes</option>
         <option value="bomb">💣 Gold Bomb</option>
@@ -82,208 +70,402 @@ hr{border:0;border-top:1px solid #443600;margin:22px 0}
       </select>
     </label>
   </div>
-
-  <h2 id="gameTitle">🎁 აირჩიე შენი ყუთი!</h2>
-  <p class="sub" id="gameHint">თამაშის ჩატვირთვა...</p>
+  <h2 id="gameTitle">🎁 Mystery Boxes</h2>
+  <p class="sub" id="gameHint">აირჩიე ნომერი კომენტარებში.</p>
   <div id="gameArea" class="grid"></div>
   <div id="result">მზად ვართ თამაშისთვის!</div>
 
   <div id="adminPanel" class="hidden">
     <hr>
-    <h2 style="color:var(--gold)">⚙️ სტრიმერის მართვის პანელი</h2>
-    <p class="sub">ეს პანელი მხოლოდ ადმინისტრატორისთვის არის ხელმისაწვდომი.</p>
-    <div id="prizeControls" class="prizes"></div>
+    <h2>⚙️ სტრიმერის მართვის პანელი</h2>
+    <div id="prizeControls" class="controls"></div>
     <div id="secretControls" class="secret"></div>
-    <div>
-      <button id="startButton">🔀 ახალი რაუნდი / დაწყება</button>
-      <button class="secondary" id="resetButton">↻ განულება</button>
-      <button class="secondary" id="hideButton">შედეგის დამალვა</button>
-    </div>
-    <button class="secondary" id="logoutButton">გასვლა</button>
-    <p class="note">LIVE კომენტარებს აპლიკაცია ავტომატურად არ კითხულობს. მაყურებლის ვარაუდი შეიყვანე ხელით.</p>
+    <button id="startButton">🔀 ახალი რაუნდი / დაწყება</button>
+    <button id="resetButton" class="secondary">↻ განულება</button>
+    <button id="hideButton" class="secondary">შედეგის დამალვა</button>
+    <button id="logoutButton" class="secondary">გასვლა</button>
+    <p class="note">კომენტარებს აპლიკაცია ავტომატურად არ კითხულობს. მაყურებლის არჩევანს სტრიმერი ხელით ამოწმებს.</p>
   </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getDatabase, ref, get, set, update, onValue
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+  getDatabase,ref,get,set,update,onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import {
-  getAuth, signInWithEmailAndPassword,
-  onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBkggBAfBkTrbhMNIOtEZyGEaaAwqbbMpo",
-  authDomain: "bleffera-gold-arena.firebaseapp.com",
-  databaseURL: "https://bleffera-gold-arena-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "bleffera-gold-arena",
-  storageBucket: "bleffera-gold-arena.firebasestorage.app",
-  messagingSenderId: "1051205720982",
-  appId: "1:1051205720982:web:074cbc0de28e68b6dddbb7"
+const firebaseConfig={
+  apiKey:"AIzaSyBkggBAfBkTrbhMNIOtEZyGEaaAwqbbMpo",
+  authDomain:"bleffera-gold-arena.firebaseapp.com",
+  databaseURL:"https://bleffera-gold-arena-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"bleffera-gold-arena",
+  storageBucket:"bleffera-gold-arena.firebasestorage.app",
+  messagingSenderId:"1051205720982",
+  appId:"1:1051205720982:web:074cbc0de28e68b6dddbb7"
 };
 
-const ADMIN_UID = "hW4pje9Mz4MbfoIynsayrCcSvIh1";
+const ADMIN_UID="hW4pje9Mz4MbfoIynsayrCcSvIh1";
 
-const defaults = {
-  boxes:{prizes:[20,50,100,200,500]},
-  bomb:{prizes:[0,50,100,200,500]},
-  code:{prize:200,secret:"729"},
-  cards:{prizes:[20,50,100,200,500]},
-  number:{prize:200,min:1,max:100,secret:37},
-  find:{prize:200,secret:4},
-  race:{prizes:[200],racers:4},
-  doors:{prizes:[50,100,200]}
+const defaults={
+ boxes:{prizes:[20,50,100,200,500]},
+ bomb:{prizes:[0,50,100,200,500]},
+ code:{prize:200,secret:"729"},
+ cards:{prizes:[20,50,100,200,500]},
+ number:{prize:200,min:1,max:100,secret:37},
+ find:{prize:200,secret:4},
+ race:{prizes:[200],racers:4},
+ doors:{prizes:[50,100,200]}
 };
 
-const names = {
- boxes:["🎁 Mystery Boxes","აირჩიე ყუთის ნომერი კომენტარებში; სტრიმერი გახსნის არჩეულს."],
- bomb:["💣 Gold Bomb","აირჩიე ბომბი; სტრიმერი გახსნის და გამოაჩენს პრიზს."],
- code:["🔐 Crack the Code","გამოიცანი სტრიმერის მიერ არჩეული 3-ნიშნა საიდუმლო კოდი."],
- cards:["🃏 Gold Cards","აირჩიე ბარათი კომენტარებში; სტრიმერი გადააბრუნებს."],
- number:["🔢 Lucky Number","გამოიცანი საიდუმლო რიცხვი მითითებულ დიაპაზონში."],
- find:["🪙 Find the Gold","იპოვე დამალული მონეტა და გამოიცანი მისი უჯრა."],
- race:["🏁 Gold Race","აირჩიე მრბოლელი; სტრიმერი გამოავლენს გამარჯვებულ მრბოლელს."],
- doors:["🚪 Three Doors","აირჩიე კარი კომენტარებში; სტრიმერი გააღებს."]
+const names={
+ boxes:["🎁 Mystery Boxes","აირჩიე ყუთი კომენტარებში."],
+ bomb:["💣 Gold Bomb","აირჩიე ბომბი კომენტარებში."],
+ code:["🔐 Crack the Code","გამოიცანი 3-ნიშნა საიდუმლო კოდი."],
+ cards:["🃏 Gold Cards","აირჩიე ბარათი კომენტარებში."],
+ number:["🔢 Lucky Number","გამოიცანი საიდუმლო რიცხვი."],
+ find:["🪙 Find the Gold","იპოვე დამალული მონეტა."],
+ race:["🏁 Gold Race","აირჩიე მრბოლელი."],
+ doors:["🚪 Three Doors","აირჩიე კარი კომენტარებში."]
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+const copy=x=>JSON.parse(JSON.stringify(x));
 
-const $ = id => document.getElementById(id);
-const clone = x => JSON.parse(JSON.stringify(x));
+let admin=false;
+let settings=copy(defaults);
+let pub=null;
+let priv=null;
+let ready=false;
 
-let isAdmin = false;
-let currentUser = null;
-let settings = clone(defaults);
-let publicGame = null;
-let privateGame = null;
-let privateReady = false;
-
-function shuffle(array){
-  const result = [...array];
-  for(let i=result.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [result[i],result[j]]=[result[j],result[i]];
-  }
-  return result;
+function status(message,color="#ffd700"){
+ $("loginStatus").textContent=message;
+ $("loginStatus").style.color=color;
 }
-
-function game(){return publicGame?.game || "boxes";}
-
-function safeNumber(value,min,max){
-  const n=Number(value);
-  return Number.isFinite(n)?Math.min(max,Math.max(min,n)):min;
+function currentGame(){return pub?.game||"boxes"}
+function safe(v,min,max){
+ const n=Number(v);
+ return Number.isFinite(n)?Math.min(max,Math.max(min,n)):min;
 }
-
-function setStatus(message,color="#ffd700"){
-  $("loginStatus").textContent=message;
-  $("loginStatus").style.color=color;
+function blankPublic(){
+ return {
+  game:"boxes",opened:[],reveals:{},started:false,
+  result:"მზად ვართ თამაშისთვის!",display:{}
+ };
 }
-
-function publicDefaults(){
-  return {
-    game:"boxes",
-    opened:[],
-    results:{},
-    started:false,
-    result:"მზად ვართ თამაშისთვის!",
-    display:{}
-  };
+function displaySettings(g){
+ if(g==="number")return {min:settings.number.min,max:settings.number.max};
+ if(g==="race")return {racers:settings.race.racers};
+ return {};
 }
-
-function getDisplaySettings(g){
-  const s=settings[g];
-  if(g==="number")return {min:s.min,max:s.max};
-  if(g==="race")return {racers:s.racers};
-  return {};
+function shuffle(a){
+ const b=[...a];
+ for(let i=b.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [b[i],b[j]]=[b[j],b[i]];
+ }
+ return b;
 }
 
 async function saveSettings(){
-  if(!isAdmin || !privateGame)return;
-  privateGame.settings=settings;
-  await update(ref(db),{
-    "privateGame":privateGame,
-    "publicGame/display":getDisplaySettings(game())
-  });
+ if(!admin||!ready)return;
+ priv.settings=settings;
+ await set(ref(db,"privateGame"),priv);
+ await update(ref(db,"publicGame"),{display:displaySettings(currentGame())});
 }
 
-async function publishRound(){
-  if(!isAdmin || !privateReady)return;
+function field(label,value,callback,type="number"){
+ const wrap=document.createElement("label");
+ wrap.className="field";
+ wrap.textContent=label;
+ const input=document.createElement("input");
+ input.type=type;
+ input.value=value;
+ if(type==="number"){input.min="0";input.step="1"}
+ wrap.appendChild(input);
+ input.addEventListener("change",()=>callback(input.value));
+ return wrap;
+}
 
-  const g=game();
-  const s=settings[g];
-  const secretData={
-    settings:settings,
-    assigned:[],
-    winner:null
+function drawControls(){
+ if(!admin)return;
+ const g=currentGame(),s=settings[g];
+ const prizes=$("prizeControls"),secret=$("secretControls");
+ prizes.innerHTML="";
+ secret.innerHTML="";
+
+ if(s.prizes){
+  s.prizes.forEach((v,i)=>{
+   prizes.appendChild(field("პრიზი "+(i+1)+" • Gold",v,async x=>{
+    s.prizes[i]=safe(x,0,1000000);
+    await saveSettings();
+   }));
+  });
+ }else if(s.prize!==undefined){
+  prizes.appendChild(field("გამარჯვების პრიზი • Gold",s.prize,async x=>{
+   s.prize=safe(x,0,1000000);
+   await saveSettings();
+  }));
+ }
+
+ if(g==="code"){
+  secret.innerHTML="<h3>საიდუმლო 3-ნიშნა კოდი</h3>";
+  secret.appendChild(field("კოდი",s.secret,async x=>{
+   const value=String(x).replace(/\D/g,"").slice(0,3);
+   if(value.length===3){s.secret=value;await saveSettings()}
+  },"password"));
+ }
+ if(g==="number"){
+  secret.innerHTML="<h3>Lucky Number</h3>";
+  secret.appendChild(field("მინიმუმი",s.min,async x=>{
+   s.min=safe(x,0,999999);
+   if(s.max<s.min)s.max=s.min;
+   s.secret=safe(s.secret,s.min,s.max);
+   await saveSettings();drawControls();
+  }));
+  secret.appendChild(field("მაქსიმუმი",s.max,async x=>{
+   s.max=safe(x,s.min,999999);
+   s.secret=safe(s.secret,s.min,s.max);
+   await saveSettings();drawControls();
+  }));
+  secret.appendChild(field("საიდუმლო რიცხვი",s.secret,async x=>{
+   s.secret=safe(x,s.min,s.max);await saveSettings();
+  }));
+ }
+ if(g==="find"){
+  secret.innerHTML="<h3>დამალული მონეტა</h3>";
+  secret.appendChild(field("მონეტის უჯრა (1–9)",s.secret,async x=>{
+   s.secret=safe(x,1,9);await saveSettings();
+  }));
+ }
+ if(g==="race"){
+  secret.innerHTML="<h3>Gold Race</h3>";
+  secret.appendChild(field("მრბოლელები (2–8)",s.racers,async x=>{
+   s.racers=safe(x,2,8);await saveSettings();drawGame();
+  }));
+ }
+}
+
+async function startRound(){
+ if(!admin||!ready)return;
+ const g=currentGame(),s=settings[g];
+ priv={settings:settings,assigned:[],winner:null};
+
+ if(["boxes","bomb","cards","doors"].includes(g)){
+  priv.assigned=shuffle(s.prizes);
+ }
+ if(g==="race")priv.winner=Math.floor(Math.random()*s.racers)+1;
+ if(g==="find")priv.winner=Number(s.secret);
+
+ const next={
+  game:g,opened:[],reveals:{},started:true,
+  result:"რაუნდი დაიწყო! აირჩიე კომენტარებში.",
+  display:displaySettings(g)
+ };
+
+ try{
+  await set(ref(db,"privateGame"),priv);
+  await set(ref(db,"publicGame"),next);
+ }catch(e){
+  alert("ვერ შეინახა მონაცემები. შეამოწმე Firebase Rules.");
+ }
+}
+
+async function reveal(i){
+ if(!admin||!ready||!pub?.started)return;
+ if(pub.opened?.[i])return;
+
+ const g=currentGame();
+ let message="",shown="";
+
+ if(g==="find"){
+  const win=i+1===priv.winner;
+  message=win?"🎉 მონეტა ნაპოვნია! +"+settings.find.prize+" Gold!":"ცარიელია — სცადე სხვა უჯრა!";
+  shown=win?"GOLD":"ცარიელი";
+ }else if(g==="race"){
+  const win=i+1===priv.winner;
+  message=win?"🏆 გამარჯვებული მრბოლელი! +"+settings.race.prizes[0]+" Gold!":"ეს მრბოლელი ვერ გავიდა პირველ ადგილზე.";
+  shown=win?"WINNER":"";
+ }else{
+  const prize=priv.assigned[i]??0;
+  message="🎉 არჩევანი №"+(i+1)+" — "+prize+" Gold!";
+  shown=prize+" G";
+ }
+
+ const opened=[...(pub.opened||[])];
+ opened[i]=true;
+ const reveals={...(pub.reveals||{})};
+ reveals[i]={message,shown};
+
+ try{
+  await update(ref(db,"publicGame"),{
+   opened:opened,reveals:reveals,result:message
+  });
+ }catch(e){
+  alert("შედეგის შენახვა ვერ მოხერხდა.");
+ }
+}
+
+function drawGame(){
+ if(!pub)pub=blankPublic();
+ const g=currentGame();
+ const area=$("gameArea");
+ area.innerHTML="";
+ $("gameTitle").textContent=names[g][0];
+ $("gameHint").textContent=names[g][1];
+ $("result").textContent=pub.result||"რაუნდის მოლოდინში...";
+
+ if(g==="number"){
+  const d=pub.display||{};
+  area.innerHTML="<div class='secret'><h3>დიაპაზონი: "+
+   (d.min??1)+" – "+(d.max??100)+
+   "</h3><p>მაყურებლები წერენ ვარიანტებს კომენტარებში.</p></div>";
+  return;
+ }
+ if(g==="code"){
+  area.innerHTML="<div class='secret'><h3>🔒 ???</h3><p>გამოიცანი 3-ნიშნა კოდი!</p></div>";
+  return;
+ }
+
+ const d=pub.display||{};
+ const count=g==="doors"?3:g==="find"?9:g==="race"?(d.racers||4):5;
+
+ for(let i=0;i<count;i++){
+  const opened=!!pub.opened?.[i];
+  const result=pub.reveals?.[i];
+  const b=document.createElement("button");
+  b.className="tile"+(opened?" revealed":"");
+
+  const emoji=g==="boxes"?"🎁":g==="bomb"?"💣":g==="cards"?"🃏":g==="find"?"⬛":g==="race"?"🏎️":"🚪";
+  const label=g==="race"?"მრბოლელი "+(i+1):g==="find"?"უჯრა "+(i+1):g==="doors"?"კარი "+(i+1):"№"+(i+1);
+
+  b.innerHTML=opened
+   ?"<div class='emoji'>✨</div><strong>"+(result?.shown||"გახსნილია")+"</strong>"
+   :"<div class='emoji'>"+emoji+"</div><strong>"+label+"</strong>";
+
+  b.disabled=!admin||opened||!pub.started;
+  b.addEventListener("click",()=>reveal(i));
+  area.appendChild(b);
+ }
+}
+
+function render(){
+ $("loginPanel").classList.toggle("hidden",admin);
+ $("adminPanel").classList.toggle("hidden",!admin);
+ $("gameSelect").disabled=!admin;
+ $("viewerStatus").textContent=admin
+  ?"✅ ადმინისტრატორი შესულია"
+  :"👀 მაყურებლის რეჟიმი";
+ $("gameSelect").value=currentGame();
+ drawGame();
+ if(admin)drawControls();
+}
+
+$("loginButton").addEventListener("click",async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||!password){
+  status("შეიყვანე ელფოსტა და პაროლი.","#ff7777");
+  return;
+ }
+ $("loginButton").disabled=true;
+ status("შესვლა მიმდინარეობს...");
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){
+  const messages={
+   "auth/invalid-email":"ელფოსტის მისამართი არასწორია.",
+   "auth/user-not-found":"ასეთი ანგარიში ვერ მოიძებნა.",
+   "auth/wrong-password":"პაროლი არასწორია.",
+   "auth/invalid-credential":"ელფოსტა ან პაროლი არასწორია.",
+   "auth/too-many-requests":"ძალიან ბევრი მცდელობაა. მოგვიანებით სცადე.",
+   "auth/unauthorized-domain":"Firebase-ში საიტის დომენი დასაშვებ დომენებში დაამატე."
   };
+  status(messages[e.code]||("შეცდომა: "+e.code),"#ff7777");
+ }finally{
+  $("loginButton").disabled=false;
+ }
+});
 
-  if(["boxes","cards","doors","bomb"].includes(g)){
-    secretData.assigned=shuffle(s.prizes);
-  }
-  if(g==="race"){
-    secretData.winner=Math.floor(Math.random()*s.racers)+1;
-  }
-  if(g==="find"){
-    secretData.winner=Number(s.secret);
-  }
+$("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("loginButton").click();
+});
+$("email").addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("loginButton").click();
+});
 
-  privateGame=secretData;
+$("logoutButton").addEventListener("click",()=>signOut(auth));
+$("startButton").addEventListener("click",startRound);
+$("resetButton").addEventListener("click",startRound);
+$("hideButton").addEventListener("click",async()=>{
+ if(admin)await update(ref(db,"publicGame"),{result:"შედეგი დამალულია."});
+});
 
-  const nextPublic={
-    game:g,
-    opened:[],
-    results:{},
-    started:true,
-    result:"რაუნდი დაიწყო! აირჩიე კომენტარებში.",
-    display:getDisplaySettings(g)
-  };
+$("gameSelect").addEventListener("change",async()=>{
+ if(!admin)return;
+ const g=$("gameSelect").value;
+ if(!names[g])return;
+ await startRoundFor(g);
+});
 
-  await update(ref(db),{
-    publicGame:nextPublic,
-    privateGame:privateGame
-  });
+async function startRoundFor(g){
+ if(!admin||!ready)return;
+ await update(ref(db,"publicGame"),{game:g});
+ await startRound();
 }
 
-async function reveal(index){
-  if(!isAdmin || !publicGame || !privateGame || !publicGame.started)return;
+onValue(ref(db,"publicGame"),snapshot=>{
+ pub=snapshot.exists()?snapshot.val():blankPublic();
+ $("connection").textContent="🟢 Firebase დაკავშირებულია";
+ render();
+},error=>{
+ $("connection").textContent="🔴 მონაცემთა ბაზის შეცდომა: "+error.message;
+});
 
-  const g=game();
-  const opened=[...(publicGame.opened||[])];
-  if(opened[index])return;
+onAuthStateChanged(auth,async user=>{
+ admin=!!user&&user.uid===ADMIN_UID;
+ ready=false;
+ priv=null;
 
-  let message="";
-  let shown="";
+ if(user&&!admin){
+  status("ამ ანგარიშს ადმინისტრატორის უფლება არ აქვს.","#ff7777");
+  await signOut(auth);
+  render();
+  return;
+ }
 
-  if(g==="find"){
-    const won=index+1===privateGame.winner;
-    message=won?"🎉 მონეტა ნაპოვნია! +"+settings.find.prize+" Gold!":"ცარიელია — სცადე სხვა უჯრა!";
-    shown=won?"GOLD":"ცარიელი";
-  }else if(g==="race"){
-    const won=index+1===privateGame.winner;
-    message=won?"🏆 გამარჯვებული მრბოლელი! +"+settings.race.prizes[0]+" Gold!":"ეს მრბოლელი ვერ გავიდა პირველ ადგილზე.";
-    shown=won?"WINNER":"";
-  }else{
-    const prize=privateGame.assigned[index];
-    message="🎉 არჩევანი №"+(index+1)+" — "+prize+" Gold!";
-    shown=prize+" G";
+ if(admin){
+  try{
+   const snap=await get(ref(db,"privateGame"));
+   if(snap.exists()){
+    priv=snap.val();
+    settings=priv.settings||copy(defaults);
+   }else{
+    settings=copy(defaults);
+    priv={settings,assigned:[],winner:null};
+    await set(ref(db,"privateGame"),priv);
+   }
+   ready=true;
+   const pubSnap=await get(ref(db,"publicGame"));
+   if(!pubSnap.exists())await set(ref(db,"publicGame"),blankPublic());
+   status("შესვლა წარმატებულია!");
+  }catch(e){
+   status("მონაცემების ჩატვირთვა ვერ მოხერხდა: "+e.code,"#ff7777");
   }
+ }
+ render();
+});
 
-  opened[index]=true;
-  const results={...(publicGame.results||{})};
-  results[index]={message,shown};
-
-  await update(ref(db),{
-    "publicGame/opened":opened,
-    "publicGame/results":results,
-    "publicGame/result":message
-  });
-}
-
-function createField(label,value,onchange,type="number"){
+$("connection").textContent="🟡 Firebase იტვირთება...";
+</script>
+</body>
+</html>
+teField(label,value,onchange,type="number"){
   const wrap=document.createElement("label");
   wrap.className="field";
   wrap.textContent=label;
